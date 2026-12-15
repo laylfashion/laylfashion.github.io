@@ -176,10 +176,10 @@ const ASSETS={async upload(file){
  return{url:sb.storage.from("photos").getPublicUrl(name).data.publicUrl}}};
 </script>
 <script>
-const CUR="$";
+const CUR="৳";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const money=n=>CUR+(Math.round(n*100)/100).toFixed(2);
+const money=n=>{n=Math.round(n*100)/100;return CUR+(Number.isInteger(n)?n.toLocaleString("en-US"):n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}))};
 let db=null,assets=null,products=[],stock={},orders=[],cart={},wish=new Set(),cat="All",gender="All",unlocked=false,tries=0,until=0,idle=null,lockDoc=null,lockLoaded=false,sale=0,isAdmin=false,adminOn=false,checkingOut=false,qvId=null,qvSize=null,busy=false,saved=null;
 
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",t.length>40?9000:2400)}
