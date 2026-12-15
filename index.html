@@ -182,7 +182,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const money=n=>CUR+(Math.round(n*100)/100).toFixed(2);
 let db=null,assets=null,products=[],stock={},orders=[],cart={},wish=new Set(),cat="All",gender="All",unlocked=false,tries=0,until=0,idle=null,lockDoc=null,lockLoaded=false,sale=0,isAdmin=false,adminOn=false,checkingOut=false,qvId=null,qvSize=null,busy=false,saved=null;
 
-function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2400)}
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",t.length>40?9000:2400)}
 const disc=p=>Math.max(+p.discount||0,sale),price=p=>p.price*(1-disc(p)/100);
 const left=p=>Math.max(0,+stock[p.id]||0);
 const inCart=id=>Object.keys(cart).reduce((n,k)=>n+(k.split("|")[0]===id?cart[k]:0),0);
@@ -315,7 +315,7 @@ $("#aAdd").onclick=async()=>{
     const ref=await db.collection("products").add({name,gender:$("#aGen").value,category,price:pr,discount:Math.min(90,Math.max(0,+$("#aDisc").value||0)),sizes:sizes.length?sizes:["One size"],img,at:Date.now()});
     await db.doc("stock/"+ref.id).set({n});
     ["aName","aPrice","aImg"].forEach(i=>$("#"+i).value="");$("#aDisc").value=0;toast("Product added");
-  }catch(x){toast("Could not add product")}
+  }catch(x){console.error(x);toast("Could not add product: "+((x&&(x.message||x.error_description))||x))}
   btn.disabled=false;
 };
 $("#saleSave").onclick=async()=>{try{await db.doc("settings/store").set({sale:Math.min(90,Math.max(0,+$("#saleIn").value||0))});toast("Sale saved")}catch(x){toast("Could not save")}};
