@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>لَيْل Layl Fashion</title>
+<link rel="icon" href="logo.jpg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Amiri:wght@400;700&display=swap">
+<style>
+:root{--bg:#0b111f;--card:#121a2c;--card2:#18223a;--ink:#f3ead8;--mute:#9aa0ad;--line:#26304a;--gold:#d4af6a;--gold2:#f0d594;--sale:#ee7a6d;--ok:#6fcf97;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}.ar{font-family:Amiri,"Noto Naskh Arabic",serif}
+header{display:flex;align-items:center;gap:10px;padding:8px 18px;position:sticky;top:env(safe-area-inset-top,0px);background:rgba(11,17,31,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10;flex-wrap:wrap}
+header img{height:54px;width:54px;border-radius:50%}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:170px}.brand b{font:700 20px "Cormorant Garamond",Georgia,serif;letter-spacing:3px;color:var(--gold2);display:block;line-height:1}.brand small{color:var(--mute);letter-spacing:2px;font-size:10px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;transition:.18s}
+button:hover{border-color:var(--gold);transform:translateY(-1px)}button:active{transform:scale(.97)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button.p{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1405;border:0;font-weight:700}
+button.d{color:var(--sale)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;width:100%;outline:0}input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+main{max-width:1060px;margin:0 auto;padding:18px}
+.hero{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);animation:fade .8s both}
+.hero img{width:100%;display:block}.hero button{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);padding:10px 26px;font-size:14px;letter-spacing:2px}
+.hero button:hover{transform:translateX(-50%) translateY(-2px)}
+.banner{background:linear-gradient(90deg,var(--sale),#c9503f);color:#fff;text-align:center;padding:8px;border-radius:10px;margin:14px 0 0;font-weight:700;letter-spacing:1px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 12px;align-items:center}.tools input{flex:1;min-width:160px}.tools select{width:auto}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chips button{white-space:nowrap;border-radius:20px;padding:6px 16px}.chips .on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;transition:.25s;animation:up .5s both}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.img{aspect-ratio:4/5;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--mute);position:relative;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .img img{transform:scale(1.07)}
+.tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;padding:3px 9px;border-radius:12px;background:var(--sale);color:#fff}.tag.low{top:36px;background:var(--gold);color:#1a1405}.tag.out{background:#000;color:#fff;border:1px solid var(--mute)}
+.heart{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;padding:0;background:rgba(11,17,31,.7);font-size:18px;color:var(--ink)}.heart.on{color:var(--sale)}
+.info{padding:12px;display:grid;gap:3px}.info small{color:var(--mute)}.info b{font:700 18px "Cormorant Garamond",Georgia,serif}
+.old{text-decoration:line-through;color:var(--mute);margin-left:6px;font-size:13px}.now{font-weight:700;color:var(--gold2)}.now.s{color:var(--sale)}
+.left{font-size:12px}.left.low{color:var(--gold)}.left.ok{color:var(--ok)}.left.out{color:var(--sale)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}.panel h2{margin:0 0 12px;font:700 22px "Cormorant Garamond",Georgia,serif;color:var(--gold2)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end}
+label{font-size:12px;color:var(--mute);display:block;margin-bottom:3px}.row{display:flex;gap:8px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px}.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}.stats b{display:block;font:700 28px "Cormorant Garamond",serif;color:var(--gold2)}.stats span{color:var(--mute);font-size:12px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;font-size:12px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.ov.on{opacity:1;pointer-events:auto}
+.qv{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;transform:scale(.94);transition:.25s}.ov.on .qv{transform:none}
+.qv .img{aspect-ratio:auto;min-height:320px}.qv .body{padding:20px;display:grid;gap:10px;align-content:start}.qv h3{margin:0;font:700 30px "Cormorant Garamond",serif}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pills button{min-width:44px;padding:6px 10px}.pills .on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--bg);border-left:1px solid var(--line);transform:translateX(100%);transition:.3s;z-index:25;padding:18px;overflow:auto;display:flex;flex-direction:column;padding-top:calc(18px + env(safe-area-inset-top,0px))}.drawer.on{transform:none}
+.ci{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.ci img,.ci .ph{width:54px;height:64px;object-fit:cover;border-radius:8px;background:var(--card2)}
+.bump{animation:bump .4s}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1405;font-weight:700;padding:10px 20px;border-radius:24px;display:none;z-index:40}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}footer{text-align:center;color:var(--mute);padding:30px 10px;border-top:1px solid var(--line);margin-top:30px}
+main{max-width:1100px;padding:28px 22px}
+section{margin:84px 0;scroll-margin-top:90px}.hero{margin-bottom:0}
+.sec h2.t{font:700 42px "Cormorant Garamond",Georgia,serif;color:var(--gold2);margin:0 0 14px;text-align:center}
+.sec .sub{color:var(--mute);text-align:center;max-width:640px;margin:0 auto 20px;font-size:17px;line-height:1.9}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:34px}
+.three>*{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;text-decoration:none;color:var(--ink);transition:.25s;word-break:break-word}
+a.cc:hover{border-color:var(--gold);transform:translateY(-4px)}
+.three h3{margin:0 0 10px;font:700 24px "Cormorant Garamond",serif;color:var(--gold2)}.three p{margin:0;color:var(--mute);line-height:1.8}
+.gtabs{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:34px 0 26px}
+.gtabs button{padding:12px 30px;border-radius:30px;font-size:16px;line-height:1.25}.gtabs small{display:block;font-size:11px;opacity:.75}
+.gtabs .on{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.tools{margin:0 0 18px}.chips{margin-bottom:26px}.grid{gap:26px}.info{padding:16px;gap:5px}
+.nav a{color:var(--mute);text-decoration:none;margin:0 10px;letter-spacing:1px}.nav a:hover{color:var(--gold2)}
+header{padding:10px 24px}footer{padding:44px 14px;margin-top:70px;line-height:2}footer a{color:var(--gold2);text-decoration:none}
+@media(max-width:700px){.nav{display:none}section{margin:60px 0}.sec h2.t{font-size:34px}}
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;align-items:center;gap:8px;background:#25d366;color:#0b2a14;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:30px;box-shadow:0 6px 20px rgba(0,0,0,.45);transition:.2s;font-size:15px}
+.wa:hover{transform:translateY(-3px)}.wa b{font-size:20px;line-height:1}
+@media(max-width:640px){.wa span{display:none}.wa{padding:13px 15px}}
+.hide{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes fade{from{opacity:0}}@keyframes bump{50%{transform:scale(1.25)}}
+@media(max-width:640px){.qv{grid-template-columns:1fr}.qv .img{min-height:240px;aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.jpg" alt="Layl Fashion logo"><div><b class="serif">LAYL</b><small>FASHION</small></div></div>
+  <nav class="nav"><a href="#shopSec">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <button id="adminBtn" class="hide">Admin</button>
+  <button id="cartBtn" class="p">Cart (0)</button>
+</header>
+<main>
+  <div id="shop">
+    <div class="hero"><img src="banner.jpg" alt="Layl Fashion — Feel the fabric, own the look"></div><div style="text-align:center;margin:28px 0 0"><button class="p" id="shopNow" style="padding:12px 36px;letter-spacing:2px;font-size:14px">SHOP NOW</button></div>
+    <div id="banner" class="banner hide"></div>
+    <section class="sec" id="about"><h2 class="t">Welcome to Layl</h2>
+      <p class="sub">لَيْل means “night” in Arabic: calm, graceful and quietly elegant. That is the feeling we try to bring to every piece we choose.</p>
+      <p class="sub">Layl Fashion is a family clothing brand from Baraigram, Natore. We bring together modern style, good quality and fair prices, with clothes for men, women and kids, so your whole family can shop in one trusted place.</p></section>
+    <section class="sec" id="shopSec" style="margin-top:0"><h2 class="t">The Collection</h2>
+      <p class="sub">Choose who you are shopping for, then pick a category. Tap any piece to see it up close and choose your size.</p>
+      <div id="gtabs" class="gtabs"></div>
+    <div class="tools"><input id="q" placeholder="Search clothes…"><select id="sort"><option value="new">Newest</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+    <div id="chips" class="chips"></div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty">Loading the collection…</div></section>
+    <section class="sec" id="why"><h2 class="t">Why shop with Layl</h2>
+      <p class="sub">Ordering is simple: pick a piece, choose your size, add it to your cart and place your order with your name, phone number and address. We will reach out to confirm it with you.</p>
+      <div class="three"><div><h3>Feel the fabric</h3><p>We look for fabrics that feel as good as they look, so what you wear stays comfortable from morning to night.</p></div>
+      <div><h3>Style for everyone</h3><p>Modern designs for men, women and kids, chosen with the whole family in mind.</p></div>
+      <div><h3>Fair prices</h3><p>Good quality should not cost a fortune. We keep our prices friendly and run sales from time to time.</p></div></div></section>
+    <section class="sec" id="contact"><h2 class="t">Visit &amp; contact us</h2>
+      <p class="sub">Have a question about a size, a fabric or your order? We would love to hear from you. Reach out any way you like.</p>
+      <div class="three">
+      <a class="cc" href="tel:+8801355171931"><h3>Call us</h3><p>+880 1355-171931</p></a>
+      <a class="cc" href="https://wa.me/8801355171931" target="_blank" rel="noopener"><h3>WhatsApp</h3><p>+880 1355-171931</p></a>
+      <a class="cc" href="mailto:laylfashionofficial@gmail.com"><h3>Email</h3><p>laylfashionofficial@gmail.com</p></a>
+      <a class="cc" href="https://www.facebook.com/share/1FrNjbTE65/" target="_blank" rel="noopener"><h3>Facebook</h3><p>Follow Layl Fashion for new arrivals and offers.</p></a>
+      <div><h3>Find us</h3><p>Laxmikole, Baraigram, Natore, Bangladesh 6430</p></div></div></section>
+  </div>
+
+  <div id="admin" class="hide">
+    <div class="row" style="justify-content:flex-end;margin:10px 0 18px"><button id="backShop">← Back to shop</button><button id="lockNow">Sign out</button></div>
+    <div id="stats" class="stats"></div>
+    <div class="panel"><h2>Add new clothes</h2>
+      <div class="form">
+        <div><label>Name</label><input id="aName"></div>
+        <div><label>For</label><select id="aGen"><option>Men</option><option>Women</option><option>Kids</option></select></div>
+        <div><label>Category</label><input id="aCat" list="cats" placeholder="e.g. Jackets"><datalist id="cats"></datalist></div>
+        <div><label>Price</label><input id="aPrice" type="number" min="0" step="0.01"></div>
+        <div><label>Stock (pieces)</label><input id="aStock" type="number" min="0" value="10"></div>
+        <div><label>Discount %</label><input id="aDisc" type="number" min="0" max="90" value="0"></div>
+        <div><label>Sizes</label><input id="aSizes" value="S,M,L,XL"></div>
+        <div><label>Photo</label><input id="aImg" type="file" accept="image/*"></div>
+        <button id="aAdd" class="p">Add product</button>
+      </div>
+    </div>
+    <div class="panel"><h2>Store-wide sale</h2>
+      <div class="row"><input id="saleIn" type="number" min="0" max="90" style="max-width:110px"><span>% off everything</span><button id="saleSave">Save</button></div>
+      <small style="color:var(--mute)">Each item uses the higher of its own discount or the store-wide sale. 0 turns it off.</small></div>
+    <div class="panel"><h2>Products &amp; stock</h2><div class="tbl"><table><thead><tr><th>Item</th><th>For</th><th>Category</th><th>Price</th><th>Discount %</th><th>In stock</th><th></th></tr></thead><tbody id="pTbl"></tbody></table></div></div>
+    <div class="panel"><h2>Orders</h2><div class="tbl"><table><thead><tr><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody id="oTbl"></tbody></table></div><div id="oEmpty" class="empty hide">No orders yet.</div>
+    <small style="color:var(--mute)">Setting an order to Cancelled puts its pieces back in stock.</small></div>
+  </div>
+  <footer><div class="ar" style="font-size:26px;color:var(--gold2)">لَيْل</div><div class="serif" style="font-size:18px;font-style:italic">Feel the fabric, own the look</div><div style="font-size:13px;color:var(--mute)"><a href="tel:+8801355171931">+880 1355-171931</a> · <a href="mailto:laylfashionofficial@gmail.com">laylfashionofficial@gmail.com</a> · <a href="https://www.facebook.com/share/1FrNjbTE65/" target="_blank" rel="noopener">Facebook</a><br>Laxmikole, Baraigram, Natore, Bangladesh 6430</div></footer>
+</main>
+
+<div id="qvO" class="ov"><div class="qv" id="qv"></div></div>
+<div id="cartO" class="ov" style="z-index:24"></div>
+<div id="lockO" class="ov" style="z-index:45"><div class="qv" style="grid-template-columns:1fr;max-width:400px"><div class="body" id="lockBody"></div></div></div>
+<aside id="drawer" class="drawer">
+  <div class="row" style="justify-content:space-between"><h2 id="cTitle" class="serif" style="margin:0;font-size:26px;color:var(--gold2)">Your cart</h2><button id="cClose">✕</button></div>
+  <div id="cartBody" style="flex:1"></div>
+  <div id="checkout" class="hide" style="display:grid;gap:8px;margin:10px 0"><input id="cName" placeholder="Full name"><input id="cPhone" placeholder="Phone number"><textarea id="cAddr" rows="2" placeholder="Delivery address"></textarea></div>
+  <div id="cErr" style="color:var(--sale);min-height:20px"></div>
+  <button id="cGo" class="p" style="padding:12px">Checkout</button>
+</aside>
+<div id="toast" class="toast"></div>
+<a id="wa" class="wa" href="https://wa.me/8801355171931?text=Hi%20Layl%20Fashion!%20I%27d%20like%20to%20order." target="_blank" rel="noopener" aria-label="Order on WhatsApp"><b>💬</b><span>Order on WhatsApp</span></a>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.0/dist/umd/supabase.js"></script>
+<script>
+const CFG=window.LAYL||{url:"",key:""};
+const sb=supabase.createClient(CFG.url.startsWith("http")?CFG.url:"https://example.invalid",CFG.key||"x");
+const subs=new Set(),chk=r=>{if(r.error)throw r.error;return r},bump=()=>Promise.all([...subs].map(f=>f()));
+const mkSnap=(id,row)=>({id,exists:!!row,data:()=>row?row.data:undefined});
+function watch(fn,next,err){const run=async()=>{try{next(await fn())}catch(e){err&&err(e)}};subs.add(run);run();const t=setInterval(run,20000);return()=>{subs.delete(run);clearInterval(t)}}
+function docRef(coll,id){return{id,
+ async get(){const r=chk(await sb.from("docs").select("data").eq("coll",coll).eq("id",id).maybeSingle());return mkSnap(id,r.data)},
+ async set(data){chk(await sb.from("docs").upsert({coll,id,data}));bump()},
+ async update(p){const s=await this.get();chk(await sb.from("docs").upsert({coll,id,data:{...(s.exists?s.data():{}),...p}}));bump()},
+ async delete(){chk(await sb.from("docs").delete().eq("coll",coll).eq("id",id));bump()},
+ onSnapshot(n,e){return watch(()=>this.get(),n,e)}}}
+function colRef(coll,ord){return{
+ orderBy(f,d){return colRef(coll,[f,d])},
+ async get(){let rows=chk(await sb.from("docs").select("id,data").eq("coll",coll)).data;if(ord)rows.sort((a,b)=>((b.data[ord[0]]||0)-(a.data[ord[0]]||0))*(ord[1]==="asc"?-1:1));return{docs:rows.map(x=>mkSnap(x.id,x))}},
+ onSnapshot(n,e){return watch(()=>this.get(),n,e)},
+ async add(data){const id=crypto.randomUUID().replace(/-/g,"").slice(0,12);chk(await sb.from("docs").insert({coll,id,data}));bump();return{id}}}}
+const DB={doc:p=>{const [c,i]=p.split("/");return docRef(c,i)},collection:c=>colRef(c)};
+const ASSETS={async upload(file){
+ const blob=await new Promise(res=>{const img=new Image();img.onload=()=>{const s=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(res,"image/jpeg",.82)};img.onerror=()=>res(file);img.src=URL.createObjectURL(file)});
+ const name=Date.now()+"-"+Math.random().toString(36).slice(2,7)+".jpg";chk(await sb.storage.from("photos").upload(name,blob,{contentType:"image/jpeg"}));
+ return{url:sb.storage.from("photos").getPublicUrl(name).data.publicUrl}}};
+</script>
+<script>
+const CUR="$";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>CUR+(Math.round(n*100)/100).toFixed(2);
+let db=null,assets=null,products=[],stock={},orders=[],cart={},wish=new Set(),cat="All",gender="All",unlocked=false,tries=0,until=0,idle=null,lockDoc=null,lockLoaded=false,sale=0,isAdmin=false,adminOn=false,checkingOut=false,qvId=null,qvSize=null,busy=false,saved=null;
+
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2400)}
+const disc=p=>Math.max(+p.discount||0,sale),price=p=>p.price*(1-disc(p)/100);
+const left=p=>Math.max(0,+stock[p.id]||0);
+const inCart=id=>Object.keys(cart).reduce((n,k)=>n+(k.split("|")[0]===id?cart[k]:0),0);
+const avail=p=>left(p)-inCart(p.id);
+function leftTxt(p){const n=left(p);return n<=0?`<span class="left out">Sold out</span>`:n<=3?`<span class="left low">Only ${n} left</span>`:`<span class="left ok">${n} in stock</span>`}
+
+function shown(){
+  const q=$("#q").value.trim().toLowerCase(),s=$("#sort").value;
+  let l=products.filter(p=>(gender==="All"||p.gender===gender)&&(cat==="All"||(cat==="♥ Saved"?wish.has(p.id):p.category===cat))&&(!q||(p.name+" "+p.category).toLowerCase().includes(q)));
+  if(s==="lo")l.sort((a,b)=>price(a)-price(b));if(s==="hi")l.sort((a,b)=>price(b)-price(a));
+  return l;
+}
+function renderShop(){
+  const gp=products.filter(p=>gender==="All"||p.gender===gender);
+  const cats=["All",...new Set(gp.map(p=>p.category).filter(Boolean))];if(wish.size)cats.push("♥ Saved");if(!cats.includes(cat))cat="All";
+  $("#gtabs").innerHTML=[["All","সব"],["Men","পুরুষ"],["Women","নারী"],["Kids","শিশু"]].map(([g,b])=>`<button class="${g===gender?"on":""}" data-g="${g}">${g}<small>${b}</small></button>`).join("");
+  $("#chips").innerHTML=cats.map(c=>`<button class="${c===cat?"on":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#cats").innerHTML=[...new Set(products.map(p=>p.category).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join("");
+  const l=shown();
+  $("#grid").innerHTML=l.map((p,i)=>{const d=disc(p),n=left(p);
+    return `<div class="card" data-v="${esc(p.id)}" style="animation-delay:${Math.min(i,10)*45}ms"><div class="img">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:"No photo"}
+    ${d?`<span class="tag">-${d}%</span>`:""}${n<=0?`<span class="tag out" style="top:auto;bottom:10px">SOLD OUT</span>`:n<=3?`<span class="tag low">Only ${n} left</span>`:""}
+    <button class="heart ${wish.has(p.id)?"on":""}" data-h="${esc(p.id)}" aria-label="Save">${wish.has(p.id)?"♥":"♡"}</button></div>
+    <div class="info"><b>${esc(p.name)}</b><small>${esc((p.gender?p.gender+" · ":"")+p.category)}</small><div><span class="now ${d?"s":""}">${money(price(p))}</span>${d?`<span class="old">${money(p.price)}</span>`:""}</div>${leftTxt(p)}</div></div>`}).join("");
+  $("#empty").textContent=products.length?"Nothing matches yet.":(CFG.url.startsWith("http")?"New pieces arriving soon.":"Setup needed: config.js is missing or not filled in yet.");
+  $("#empty").classList.toggle("hide",l.length>0);
+  $("#banner").classList.toggle("hide",!sale);$("#banner").textContent=`SALE · ${sale}% OFF EVERYTHING`;
+}
+function renderQV(){
+  const p=products.find(x=>x.id===qvId);if(!p){$("#qvO").classList.remove("on");return}
+  if(!qvSize||!(p.sizes||[]).includes(qvSize))qvSize=(p.sizes||[])[0];
+  const d=disc(p),a=avail(p);
+  $("#qv").innerHTML=`<div class="img">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:"No photo"}${d?`<span class="tag">-${d}%</span>`:""}</div>
+  <div class="body"><div class="row" style="justify-content:space-between"><small style="color:var(--mute)">${esc((p.gender?p.gender+" · ":"")+p.category)}</small><button data-qx="1">✕</button></div><h3>${esc(p.name)}</h3>
+  <div style="font-size:20px"><span class="now ${d?"s":""}">${money(price(p))}</span>${d?`<span class="old">${money(p.price)}</span>`:""}</div>${leftTxt(p)}
+  <div><label>Size</label><div class="pills">${(p.sizes||[]).map(s=>`<button class="${s===qvSize?"on":""}" data-sz="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>
+  <div class="row"><button data-qadd="1" style="padding:12px;flex:1" ${a<=0?"disabled":""}>${left(p)<=0?"Sold out":a<=0?"Max in cart":"Add to cart"}</button><button class="p" data-qbuy="1" style="padding:12px;flex:1" ${left(p)<=0?"disabled":""}>Buy now</button></div>
+  <a href="${esc("https://wa.me/8801355171931?text="+encodeURIComponent("Hi Layl Fashion! I'm interested in: "+p.name+(qvSize?" (size "+qvSize+")":"")))}" target="_blank" rel="noopener" style="color:var(--gold2);text-align:center;font-size:13px;text-decoration:none">💬 Or order this on WhatsApp</a></div>`;
+}
+function renderCart(){
+  $("#cTitle").textContent=saved?"Quick order":"Your cart";let total=0,n=0;
+  const rows=Object.keys(cart).map(k=>{const [id,size]=k.split("|"),p=products.find(x=>x.id===id);if(!p)return"";const q=cart[k];total+=price(p)*q;n+=q;
+    return `<div class="ci">${p.img?`<img src="${esc(p.img)}" alt="">`:`<div class="ph"></div>`}<div style="flex:1"><b>${esc(p.name)}</b><br><small style="color:var(--mute)">Size ${esc(size)} · ${money(price(p))}</small></div>
+    <div class="row"><button data-q="${esc(k)}|-1">−</button>${q}<button data-q="${esc(k)}|1" ${avail(p)<=0?"disabled":""}>+</button></div></div>`}).join("");
+  $("#cartBtn").textContent=`Cart (${n})`;
+  $("#cartBody").innerHTML=n?rows+`<p style="text-align:right;font-size:20px" class="serif"><b>Total ${money(total)}</b></p>`:`<div class="empty">Your cart is empty.</div>`;
+  $("#cGo").classList.toggle("hide",!n);$("#cGo").textContent=checkingOut?"Place order":"Checkout";$("#checkout").classList.toggle("hide",!checkingOut||!n);
+}
+function renderAdmin(){
+  const units=products.reduce((s,p)=>s+left(p),0),lowN=products.filter(p=>left(p)<=3).length,pend=orders.filter(o=>o.status==="Pending").length;
+  $("#stats").innerHTML=[[products.length,"Products"],[units,"Pieces in stock"],[lowN,"Low or sold out"],[pend,"Pending orders"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+  $("#pTbl").innerHTML=products.map(p=>`<tr><td>${esc(p.name)}</td><td><select data-gen="${esc(p.id)}">${["","Men","Women","Kids"].map(g=>`<option value="${g}"${g===(p.gender||"")?" selected":""}>${g||"—"}</option>`).join("")}</select></td><td>${esc(p.category)}</td><td>${money(p.price)}</td>
+   <td><input type="number" min="0" max="90" value="${+p.discount||0}" data-disc="${esc(p.id)}" style="width:76px"></td>
+   <td><input type="number" min="0" value="${left(p)}" data-stk="${esc(p.id)}" style="width:80px;${left(p)<=3?"border-color:var(--sale)":""}"></td>
+   <td><button class="d" data-del="${esc(p.id)}">Delete</button></td></tr>`).join("");
+  $("#oTbl").innerHTML=orders.map(o=>`<tr><td><b>${esc(o.name)}</b><br>${esc(o.phone)}<br><small>${esc(o.address)}</small></td>
+   <td>${(o.items||[]).map(i=>`${+i.qty}× ${esc(i.name)} (${esc(i.size)})`).join("<br>")}</td><td>${money(o.total)}</td>
+   <td><select data-st="${esc(o.id)}">${["Pending","Shipped","Delivered","Cancelled"].map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select></td>
+   <td><button class="d" data-odel="${esc(o.id)}">Delete</button></td></tr>`).join("");
+  $("#oEmpty").classList.toggle("hide",orders.length>0);if(document.activeElement!==$("#saleIn"))$("#saleIn").value=sale;
+}
+function renderAll(){renderShop();renderCart();if(qvId)renderQV();if(adminOn)renderAdmin()}
+const openCart=on=>{$("#drawer").classList.toggle("on",on);$("#cartO").classList.toggle("on",on);if(!on&&saved){cart=saved;saved=null;renderCart()}if(on){checkingOut=false;$("#cErr").textContent="";renderCart()}};
+
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button,.card");if(!t)return;const D=t.dataset;
+  if(D.g!==undefined){gender=D.g;cat="All";renderShop()}
+  else if(D.c!==undefined){cat=D.c;renderShop()}
+  else if(D.h){e.stopPropagation();wish.has(D.h)?wish.delete(D.h):wish.add(D.h);if(cat==="♥ Saved"&&!wish.size)cat="All";renderShop()}
+  else if(D.v){qvId=D.v;qvSize=null;renderQV();$("#qvO").classList.add("on")}
+  else if(D.qx)$("#qvO").classList.remove("on");
+  else if(D.sz){qvSize=D.sz;renderQV()}
+  else if(D.qadd){const p=products.find(x=>x.id===qvId);if(!p||avail(p)<=0)return;const k=p.id+"|"+qvSize;cart[k]=(cart[k]||0)+1;renderCart();renderQV();toast("Added to cart ✦");const b=$("#cartBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+  else if(D.qbuy){const p=products.find(x=>x.id===qvId);if(!p||left(p)<=0)return;if(!saved)saved=cart;cart={[p.id+"|"+qvSize]:1};$("#qvO").classList.remove("on");openCart(true);checkingOut=true;renderCart()}
+  else if(D.q){const [id,s,d]=D.q.split("|"),k=id+"|"+s;cart[k]=(cart[k]||0)+ +d;if(cart[k]<=0)delete cart[k];renderCart()}
+  else if(D.del||D.odel){if(D.sure!=="1"){t.dataset.sure="1";t.textContent="Sure?";return}
+    try{if(D.del){await db.doc("products/"+D.del).delete();await db.doc("stock/"+D.del).delete()}else await db.doc("orders/"+D.odel).delete()}catch(x){toast("Could not delete")}}
+});
+$("#qvO").onclick=e=>{if(e.target.id==="qvO")$("#qvO").classList.remove("on")};
+$("#cartBtn").onclick=()=>openCart(true);$("#cClose").onclick=()=>openCart(false);$("#cartO").onclick=()=>openCart(false);
+$("#shopNow").onclick=()=>$("#shopSec").scrollIntoView({behavior:"smooth",block:"start"});
+$("#q").oninput=renderShop;$("#sort").onchange=renderShop;
+function armIdle(){if(!adminOn)return;clearTimeout(idle);idle=setTimeout(()=>{sb.auth.signOut();isAdmin=false;setAdmin(false);toast("Signed out after 10 minutes of inactivity")},600000)}
+function setAdmin(on){adminOn=on;$("#wa").classList.toggle("hide",on);$("#admin").classList.toggle("hide",!on);$("#shop").classList.toggle("hide",on);$("#adminBtn").textContent=on?"Back to shop":"Admin";clearTimeout(idle);if(on){renderAdmin();armIdle()}scrollTo(0,0)}
+["click","input"].forEach(ev=>document.addEventListener(ev,armIdle));
+async function checkAdmin(){try{const {data:{session}}=await sb.auth.getSession();if(!session)return false;return (await sb.rpc("is_admin")).data===true}catch(e){return false}}
+let ordersSub=null;function subOrders(){if(ordersSub)return;ordersSub=db.collection("orders").orderBy("at","desc").onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));if(adminOn)renderAdmin()},()=>{})}
+function showLogin(){
+  $("#lockBody").innerHTML=`<h3 class="serif">Admin sign in</h3><input id="le" type="email" placeholder="Email" autocomplete="username"><input id="lp1" type="password" placeholder="Password" autocomplete="current-password"><div id="lerr" style="color:var(--sale);min-height:20px"></div><div class="row"><button id="lcancel">Cancel</button><button class="p" id="lok" style="flex:1">Sign in</button></div>`;
+  $("#lockO").classList.add("on");setTimeout(()=>$("#le").focus(),60);
+  $("#lcancel").onclick=()=>$("#lockO").classList.remove("on");
+  const go=async()=>{const e=$("#lerr");e.textContent="Signing in…";
+    const {error}=await sb.auth.signInWithPassword({email:$("#le").value.trim(),password:$("#lp1").value});
+    if(error){e.textContent="Wrong email or password.";return}
+    if(!(await checkAdmin())){await sb.auth.signOut();e.textContent="This account is not an admin.";return}
+    isAdmin=true;subOrders();$("#lockO").classList.remove("on");setAdmin(true)};
+  $("#lok").onclick=go;document.querySelectorAll("#lockBody input").forEach(i=>i.onkeydown=ev=>{if(ev.key==="Enter")go()});
+}
+$("#adminBtn").onclick=()=>setAdmin(false);
+$("#lockNow").onclick=async()=>{await sb.auth.signOut();isAdmin=false;setAdmin(false);toast("Signed out")};
+$("#backShop").onclick=()=>setAdmin(false);
+function openAdmin(){if(adminOn)return;isAdmin?setAdmin(true):showLogin()}
+let taps=0,tapT=null;$(".brand img").onclick=()=>{taps++;clearTimeout(tapT);tapT=setTimeout(()=>taps=0,1500);if(taps>=5){taps=0;openAdmin()}};
+function openFromHash(){if(location.hash==="#admin")openAdmin()}
+addEventListener("hashchange",openFromHash);
+$("#lockO").onclick=e=>{if(e.target.id==="lockO")$("#lockO").classList.remove("on")};
+
+$("#cGo").onclick=async()=>{
+  if(!checkingOut){checkingOut=true;renderCart();return}
+  if(busy)return;
+  const name=$("#cName").value.trim(),phone=$("#cPhone").value.trim(),address=$("#cAddr").value.trim(),err=$("#cErr");
+  if(!name||!phone||!address){err.textContent="Please fill in name, phone and address.";return}
+  busy=true;err.textContent="Placing your order…";
+  try{
+    const items=Object.keys(cart).map(k=>{const [pid,size]=k.split("|");return{pid,size,qty:cart[k]}});
+    const {data,error}=await sb.rpc("place_order",{p_name:name,p_phone:phone,p_address:address,p_items:items});
+    if(error||!data||!data.ok){err.textContent=(data&&data.error)||"Could not place the order. Please try again.";bump();busy=false;return}
+    cart={};err.textContent="";openCart(false);bump();renderAll();toast("Order placed — thank you! ✦");
+  }catch(x){err.textContent="Could not place the order. Please try again."}
+  busy=false;
+};
+$("#aAdd").onclick=async()=>{
+  const name=$("#aName").value.trim(),category=$("#aCat").value.trim(),pr=parseFloat($("#aPrice").value),n=Math.max(0,parseInt($("#aStock").value)||0);
+  if(!name||!category||!(pr>=0)){toast("Name, category and price are required");return}
+  const btn=$("#aAdd");btn.disabled=true;
+  try{
+    let img="";const f=$("#aImg").files[0];
+    if(f){if(!assets){toast("Photo upload isn't available");btn.disabled=false;return}img=(await assets.upload(f)).url}
+    const sizes=$("#aSizes").value.split(",").map(s=>s.trim()).filter(Boolean);
+    const ref=await db.collection("products").add({name,gender:$("#aGen").value,category,price:pr,discount:Math.min(90,Math.max(0,+$("#aDisc").value||0)),sizes:sizes.length?sizes:["One size"],img,at:Date.now()});
+    await db.doc("stock/"+ref.id).set({n});
+    ["aName","aPrice","aImg"].forEach(i=>$("#"+i).value="");$("#aDisc").value=0;toast("Product added");
+  }catch(x){toast("Could not add product")}
+  btn.disabled=false;
+};
+$("#saleSave").onclick=async()=>{try{await db.doc("settings/store").set({sale:Math.min(90,Math.max(0,+$("#saleIn").value||0))});toast("Sale saved")}catch(x){toast("Could not save")}};
+document.addEventListener("change",async e=>{
+  const t=e.target,D=t.dataset;
+  try{
+    if(D.gen!==undefined)await db.doc("products/"+D.gen).update({gender:t.value});
+    if(D.disc)await db.doc("products/"+D.disc).update({discount:Math.min(90,Math.max(0,+t.value||0))});
+    if(D.stk)await db.doc("stock/"+D.stk).set({n:Math.max(0,parseInt(t.value)||0)});
+    if(D.st){const o=orders.find(x=>x.id===D.st);
+      if(o&&t.value==="Cancelled"&&o.status!=="Cancelled")for(const i of o.items||[]){if(!i.pid)continue;const s=await db.doc("stock/"+i.pid).get();await db.doc("stock/"+i.pid).set({n:(s.exists?+s.data().n||0:0)+i.qty})}
+      await db.doc("orders/"+D.st).update({status:t.value})}
+  }catch(x){toast("Could not save change")}
+});
+
+renderAll();
+(async()=>{
+  try{
+    db=DB;assets=ASSETS;
+    if(!db){renderAll();return}
+    isAdmin=await checkAdmin();openFromHash();
+    db.collection("products").orderBy("at","desc").onSnapshot(s=>{products=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},()=>{});
+    db.collection("stock").onSnapshot(s=>{stock={};s.docs.forEach(d=>stock[d.id]=+d.data().n||0);renderAll()},()=>{});
+    db.doc("settings/store").onSnapshot(s=>{sale=s.exists?(+s.data().sale||0):0;renderAll()},()=>{});
+    if(isAdmin)subOrders();
+  }catch(e){renderAll()}
+})();
+</script>
+</body>
+</html>
